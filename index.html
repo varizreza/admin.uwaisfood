@@ -525,6 +525,21 @@ textarea#tagihanTemplate{width:100%;padding:11px 12px;border:1.5px solid var(--l
 .hpp-card{padding:18px;border-radius:18px}.hpp-section-title{font-size:15px;font-weight:850;letter-spacing:-.02em}.hpp-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.hpp-field{display:flex;flex-direction:column;gap:5px;min-width:0}.hpp-field label{font-size:11px;font-weight:750;color:var(--mut)}.hpp-field input,.hpp-field select,.hpp-field textarea{min-width:0;width:100%}.hpp-field select,.hpp-line select{padding:11px 12px;border:1.5px solid var(--ln);border-radius:12px;background:var(--surface);color:var(--tx)}.hpp-field.full{grid-column:1/-1}
 .hpp-unit-hint{font-size:11px;color:var(--mut);line-height:1.4}.hpp-table{width:100%;border-collapse:collapse;font-size:12px}.hpp-table th,.hpp-table td{padding:10px 8px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:middle}.hpp-table th{font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}.hpp-table td.num{text-align:right;white-space:nowrap}.hpp-table-wrap{overflow:auto;border:1px solid var(--ln);border-radius:13px}.hpp-lines{display:flex;flex-direction:column;gap:9px}.hpp-line{display:grid;grid-template-columns:minmax(0,1fr) 100px 34px;gap:8px;align-items:end;padding:10px;background:var(--soft);border-radius:13px}.hpp-line select,.hpp-line input{min-width:0;width:100%}.hpp-line label{font-size:10px;color:var(--mut);font-weight:750;display:block;margin-bottom:4px}.hpp-line .remove{height:42px;padding:0;border-radius:11px;background:var(--bad-l);color:var(--bad)}
 .hpp-costs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hpp-summary{background:var(--soft);border-radius:16px;padding:15px;display:flex;flex-direction:column;gap:8px}.hpp-summary .total{font-size:28px;font-weight:900;color:var(--pr);letter-spacing:-.04em}.hpp-summary .summary-line{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding-bottom:6px;border-bottom:1px dashed var(--ln)}.hpp-summary .summary-line:last-child{border:0;padding-bottom:0}.hpp-summary .summary-line strong{text-align:right}.hpp-result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.hpp-result{padding:12px;border:1px solid var(--ln);border-radius:13px;background:var(--surface)}.hpp-result small{display:block;color:var(--mut);font-size:10px;margin-bottom:4px}.hpp-result b{font-size:16px}.hpp-actions{display:flex;gap:8px;flex-wrap:wrap}.hpp-pill{display:inline-flex;align-items:center;padding:4px 8px;border-radius:99px;background:var(--pr-l);color:var(--pr-d);font-size:10px;font-weight:800}.hpp-empty{padding:25px;text-align:center;border:1px dashed var(--ln);border-radius:14px;color:var(--mut)}
+.hpp-cost-detail{margin:2px 0 5px;padding:10px 0 3px;border-bottom:1px dashed var(--ln)}
+.hpp-cost-detail-title{font-size:11px;font-weight:850;margin-bottom:7px;color:var(--tx)}
+.hpp-cost-detail-wrap{max-width:100%;overflow-x:auto;border:1px solid var(--ln);border-radius:11px;background:var(--surface)}
+.hpp-cost-detail-table{width:100%;min-width:0;border-collapse:collapse;font-size:11px}
+.hpp-cost-detail-table th,.hpp-cost-detail-table td{padding:8px 7px;border-bottom:1px solid var(--ln);vertical-align:top}
+.hpp-cost-detail-table th{font-size:9px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);text-align:left;white-space:nowrap}
+.hpp-cost-detail-table td.num,.hpp-cost-detail-table th.num{text-align:right;white-space:nowrap}
+.hpp-cost-detail-table tbody tr:last-child td{border-bottom:0}
+.hpp-cost-material-name{font-weight:750;overflow-wrap:anywhere}
+.hpp-cost-material-qty{display:block;margin-top:2px;color:var(--mut);font-size:10px}
+.hpp-cost-empty{font-size:11px;color:var(--mut);padding:9px 10px;border:1px dashed var(--ln);border-radius:11px}
+.hpp-add-line-wrap{display:flex;margin:10px 0 2px}
+.hpp-add-line-btn{width:100%;min-height:43px;display:flex;align-items:center;justify-content:center;gap:7px}
+@media(max-width:420px){.hpp-cost-detail-table th,.hpp-cost-detail-table td{padding:7px 5px;font-size:10px}.hpp-cost-detail-table th{font-size:8px}.hpp-add-line-btn{min-height:45px}}
+
 @media(max-width:760px){.hpp-hero{grid-template-columns:1fr}.hpp-layout{grid-template-columns:1fr}.hpp-card{padding:14px}.hpp-line{grid-template-columns:minmax(0,1fr) 86px 32px}.hpp-fields{gap:9px}}
 @media(max-width:420px){.hpp-fields,.hpp-costs{grid-template-columns:1fr}.hpp-result-grid{grid-template-columns:1fr 1fr}.hpp-intro{padding:16px}.hpp-intro-icon{width:48px;height:48px;flex-basis:48px}}
 
@@ -1127,7 +1142,7 @@ window.__len = 302189;
 </script>
 <script id="main">
 /* ================= MODE: di dalam Apps Script atau versi hosting (PWA) ================= */
-var APP_VER = 'v11.11.5 · Produksi Varian, Hide Menu & Catatan';
+var APP_VER = 'v11.11.5 · HPP Detail Biaya Bahan';
 var IN_GAS = typeof google !== 'undefined' && !!google.script && !!google.script.run;
 var LS = {
   get(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } },
@@ -4459,9 +4474,11 @@ async function kirim(data) {
 
 /* ================= HITUNG HPP ================= */
 window._hppData = null; window._hppLoading = false; window._hppTab = 'kalkulator';
-window._hppEditBahan = null; window._hppLines = [{id:'',qty:''}]; window._hppEditResep = null;
+window._hppEditBahan = null; window._hppLines = [{id:'',qty:''}]; window._hppEditResep = null; window._hppFormState = null;
 const HPP_UNITS = ['g','ml','pcs'];
 const hppCurrency = v => 'Rp' + Math.round(Number(v)||0).toLocaleString('id-ID');
+const hppUnitCurrency = v => 'Rp' + new Intl.NumberFormat('id-ID',{maximumFractionDigits:4}).format(Number(v)||0);
+const hppQtyFormat = v => new Intl.NumberFormat('id-ID',{maximumFractionDigits:4}).format(Number(v)||0);
 async function hppLoadData(silent) {
   if (window._hppLoading) return;
   window._hppLoading = true;
@@ -4489,15 +4506,36 @@ async function hppDeleteIngredient(id) {
   try { await run('hpp_deleteIngredient',id); toast('Bahan baku dihapus.','success'); await hppLoadData(true); }
   catch(e){toast('Gagal menghapus bahan: '+msgOf(e),'error');}
 }
-function hppNewRecipe() { window._hppEditResep=null; window._hppLines=[{id:'',qty:''}]; window._hppTab='kalkulator'; render(); }
+function hppNewRecipe() { window._hppEditResep=null; window._hppFormState=null; window._hppLines=[{id:'',qty:''}]; window._hppTab='kalkulator'; render(); }
 function hppEditRecipe(id) {
   const r=(window._hppData?.resep||[]).find(x=>x.id===id); if(!r)return;
-  window._hppEditResep=Object.assign({},r); window._hppLines=(r.bahan||[]).map(b=>({id:b.id,qty:b.qty})); if(!window._hppLines.length)window._hppLines=[{id:'',qty:''}];
+  window._hppEditResep=Object.assign({},r); window._hppFormState=null; window._hppLines=(r.bahan||[]).map(b=>({id:b.id,qty:b.qty})); if(!window._hppLines.length)window._hppLines=[{id:'',qty:''}];
   window._hppTab='kalkulator'; render(); setTimeout(hppRecalc,0);
 }
-function hppLineAdd(){window._hppLines.push({id:'',qty:''});render();}
-function hppLineRemove(i){window._hppLines.splice(i,1);if(!window._hppLines.length)window._hppLines=[{id:'',qty:''}];render();setTimeout(hppRecalc,0);}
-function hppLineUpdate(i,keyName,value){if(!window._hppLines[i])return;window._hppLines[i][keyName]=value;hppRecalc();}
+function hppCaptureFormState(){
+  const state={};
+  ['hppNamaProduk','hppHasil','hppMargin','hppTenaga','hppGas','hppKemasan','hppOverhead','hppHargaAktual','hppCatatan'].forEach(id=>{const el=$('#'+id);if(el)state[id]=el.value;});
+  window._hppFormState=state;
+}
+function hppKeepAddButtonVisible(){
+  requestAnimationFrame(()=>{const btn=$('#hppAddLineBtn');if(btn)btn.scrollIntoView({block:'nearest',behavior:'auto'});});
+}
+function hppLineAdd(){
+  hppCaptureFormState(); window._hppLines.push({id:'',qty:''}); render(); window._hppFormState=null; hppKeepAddButtonVisible();
+}
+function hppLineRemove(i){
+  hppCaptureFormState(); window._hppLines.splice(i,1); if(!window._hppLines.length)window._hppLines=[{id:'',qty:''}]; render(); window._hppFormState=null; setTimeout(hppRecalc,0); hppKeepAddButtonVisible();
+}
+function hppLineUpdate(i,keyName,value){
+  if(!window._hppLines[i])return;
+  window._hppLines[i][keyName]=value;
+  if(keyName==='id'){
+    const b=(window._hppData?.bahan||[]).find(x=>x.id===value);
+    const label=$('#hppQtyLabel-'+i);
+    if(label)label.textContent='Jumlah ('+(b?.satuan||'unit')+')';
+  }
+  hppRecalc();
+}
 function hppReadForm(){
   return {id:window._hppEditResep?.id||'',nama:$('#hppNamaProduk')?.value||'',hasil:$('#hppHasil')?.value||1,
     bahan:(window._hppLines||[]).map(x=>({id:x.id,qty:x.qty})).filter(x=>x.id&&Number(x.qty)>0),
@@ -4508,18 +4546,23 @@ function hppRecalc(){
   const out=$('#hppDynamicSummary'); if(!out)return;
   const bahan=window._hppData?.bahan||[]; const byId={};bahan.forEach(b=>byId[b.id]=b);
   let costBahan=0,lines=[];
-  (window._hppLines||[]).forEach(l=>{const b=byId[l.id],q=Number(l.qty)||0;if(b&&q>0){const c=q*Number(b.hargaSatuan||0);costBahan+=c;lines.push({nama:b.nama,qty:q,satuan:b.satuan,cost:c});}});
+  (window._hppLines||[]).forEach(l=>{
+    const b=byId[l.id],q=Number(l.qty)||0;
+    if(b&&q>0){const hargaSatuan=Number(b.hargaSatuan)||0,c=q*hargaSatuan;costBahan+=c;lines.push({nama:b.nama,qty:q,satuan:b.satuan,hargaSatuan,cost:c});}
+  });
   const val=id=>Math.max(0,Number($('#'+id)?.value)||0);
   const hasil=Math.max(0.000001,val('hppHasil'));
   const tenaga=val('hppTenaga'),gas=val('hppGas'),kemasan=val('hppKemasan'),overhead=val('hppOverhead');
   const total=costBahan+tenaga+gas+kemasan+overhead, unit=total/hasil, margin=Math.min(90,val('hppMargin'));
   const rec=Math.ceil((unit/(1-margin/100))/500)*500, actual=val('hppHargaAktual'), profit=actual-unit, actualMargin=actual>0?profit/actual*100:0;
-  out.innerHTML=`<div class="hpp-summary"><div class="mut">Total biaya produksi</div><div class="total">${hppCurrency(total)}</div><div class="summary-line"><span>Biaya bahan (${lines.length} bahan)</span><strong>${hppCurrency(costBahan)}</strong></div><div class="summary-line"><span>Tenaga kerja</span><strong>${hppCurrency(tenaga)}</strong></div><div class="summary-line"><span>Gas / listrik</span><strong>${hppCurrency(gas)}</strong></div><div class="summary-line"><span>Kemasan</span><strong>${hppCurrency(kemasan)}</strong></div><div class="summary-line"><span>Overhead lain</span><strong>${hppCurrency(overhead)}</strong></div><div class="summary-line"><b>HPP per unit (${hasil} unit)</b><strong>${hppCurrency(unit)}</strong></div></div>
+  const detailRows=lines.map(x=>`<tr><td><span class="hpp-cost-material-name">${esc(x.nama)}</span><span class="hpp-cost-material-qty">${hppQtyFormat(x.qty)} ${esc(x.satuan)}</span></td><td class="num">${hppUnitCurrency(x.hargaSatuan)}/${esc(x.satuan)}</td><td class="num"><b>${hppCurrency(x.cost)}</b></td></tr>`).join('');
+  const detailHtml=lines.length?`<div class="hpp-cost-detail"><div class="hpp-cost-detail-title">Rincian harga setiap bahan</div><div class="hpp-cost-detail-wrap"><table class="hpp-cost-detail-table"><thead><tr><th>Bahan / pemakaian</th><th class="num">Harga / satuan</th><th class="num">Subtotal</th></tr></thead><tbody>${detailRows}</tbody></table></div></div>`:'<div class="hpp-cost-empty">Pilih bahan baku dan isi jumlah pemakaian untuk melihat harga setiap bahan.</div>';
+  out.innerHTML=`<div class="hpp-summary"><div class="mut">Total biaya produksi</div><div class="total">${hppCurrency(total)}</div><div class="summary-line"><span>Biaya bahan (${lines.length} bahan)</span><strong>${hppCurrency(costBahan)}</strong></div>${detailHtml}<div class="summary-line"><span>Tenaga kerja</span><strong>${hppCurrency(tenaga)}</strong></div><div class="summary-line"><span>Gas / listrik</span><strong>${hppCurrency(gas)}</strong></div><div class="summary-line"><span>Kemasan</span><strong>${hppCurrency(kemasan)}</strong></div><div class="summary-line"><span>Overhead lain</span><strong>${hppCurrency(overhead)}</strong></div><div class="summary-line"><b>HPP per unit (${hppQtyFormat(hasil)} unit)</b><strong>${hppCurrency(unit)}</strong></div></div>
     <div class="hpp-result-grid" style="margin-top:10px"><div class="hpp-result"><small>Harga jual rekomendasi</small><b style="color:var(--pr)">${hppCurrency(rec)}</b></div><div class="hpp-result"><small>Laba / unit pada harga aktual</small><b style="color:${profit>=0?'var(--ok)':'var(--bad)'}">${actual>0?hppCurrency(profit):'—'}</b></div><div class="hpp-result"><small>Margin aktual</small><b>${actual>0?actualMargin.toFixed(1)+'%':'—'}</b></div><div class="hpp-result"><small>Estimasi laba total</small><b>${actual>0?hppCurrency(profit*hasil):'—'}</b></div></div>`;
 }
 async function hppSaveRecipe(){
   const data=hppReadForm();
-  try { const saved=await run('hpp_saveRecipe',data); toast('Perhitungan HPP berhasil disimpan.','success'); window._hppEditResep=saved; await hppLoadData(true); window._hppTab='riwayat'; render(); }
+  try { const saved=await run('hpp_saveRecipe',data); toast('Perhitungan HPP berhasil disimpan.','success'); window._hppFormState=null; window._hppEditResep=saved; await hppLoadData(true); window._hppTab='riwayat'; render(); }
   catch(e){toast('Gagal menyimpan HPP: '+msgOf(e),'error');}
 }
 async function hppDeleteRecipe(id){
@@ -4540,17 +4583,19 @@ function hppBahanView(){
     ${rows?`<div class="hpp-table-wrap"><table class="hpp-table"><thead><tr><th>Bahan</th><th>Unit</th><th>Isi</th><th>Harga beli</th><th>Harga / unit</th><th>Aksi</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<div class="hpp-empty">Belum ada bahan baku. Tambahkan bahan pertama di formulir.</div>'}</section></div>`;
 }
 function hppCalcView(){
-  const data=window._hppData||{bahan:[],resep:[]}, e=window._hppEditResep||{};
+  const data=window._hppData||{bahan:[],resep:[]}, e=window._hppEditResep||{}, fs=window._hppFormState||{};
+  const fv=(id,fallback)=>fs[id]!==undefined?fs[id]:fallback;
   const options='<option value="">Pilih bahan baku</option>'+data.bahan.map(b=>`<option value="${esc(b.id)}">${esc(b.nama)} · ${hppCurrency(b.hargaSatuan)}/${esc(b.satuan)}</option>`).join('');
-  const lines=(window._hppLines||[]).map((l,i)=>`<div class="hpp-line"><div><label>Bahan baku</label><select onchange="hppLineUpdate(${i},'id',this.value)">${options.replace(`value="${esc(l.id||'')}"`,`value="${esc(l.id||'')}" selected`)}</select></div><div><label>Jumlah (${esc((data.bahan.find(b=>b.id===l.id)||{}).satuan||'unit')})</label><input type="number" min="0" step="any" placeholder="0" value="${esc(l.qty??'')}" oninput="hppLineUpdate(${i},'qty',this.value)"></div><button class="remove" title="Hapus bahan" onclick="hppLineRemove(${i})">×</button></div>`).join('');
+  const lines=(window._hppLines||[]).map((l,i)=>`<div class="hpp-line"><div><label>Bahan baku</label><select onchange="hppLineUpdate(${i},'id',this.value)">${options.replace(`value="${esc(l.id||'')}"`,`value="${esc(l.id||'')}" selected`)}</select></div><div><label id="hppQtyLabel-${i}">Jumlah (${esc((data.bahan.find(b=>b.id===l.id)||{}).satuan||'unit')})</label><input type="number" min="0" step="any" placeholder="0" value="${esc(l.qty??'')}" oninput="hppLineUpdate(${i},'qty',this.value)"></div><button class="remove" title="Hapus bahan" onclick="hppLineRemove(${i})">×</button></div>`).join('');
   return `<div class="hpp-layout"><section class="card col hpp-card"><div class="row"><div><div class="hpp-section-title">Kalkulator HPP produk</div><div class="mut">Hitung biaya satu batch dan biaya per produk.</div></div>${e.id?'<span class="hpp-pill">Edit perhitungan</span>':''}</div>
     ${!data.bahan.length?'<div class="note warn">Tambahkan bahan baku terlebih dahulu pada tab Master Bahan. Setelah itu kembali ke kalkulator.</div>':''}
-    <div class="hpp-fields"><div class="hpp-field full"><label>Nama produk / resep</label><input id="hppNamaProduk" placeholder="Contoh: Bolen Pisang Premium" value="${esc(e.nama||'')}"></div><div class="hpp-field"><label>Hasil produksi (unit / pcs)</label><input id="hppHasil" type="number" min="0.001" step="any" value="${e.hasil??10}" oninput="hppRecalc()"></div><div class="hpp-field"><label>Target margin laba (%)</label><input id="hppMargin" type="number" min="0" max="90" step="1" value="${e.targetMargin??35}" oninput="hppRecalc()"></div></div>
-    <div class="row"><div class="hpp-section-title">Komposisi bahan</div><button class="o" onclick="hppLineAdd()">＋ Tambah bahan</button></div>
+    <div class="hpp-fields"><div class="hpp-field full"><label>Nama produk / resep</label><input id="hppNamaProduk" placeholder="Contoh: Bolen Pisang Premium" value="${esc(fv('hppNamaProduk',e.nama||''))}"></div><div class="hpp-field"><label>Hasil produksi (unit / pcs)</label><input id="hppHasil" type="number" min="0.001" step="any" value="${esc(fv('hppHasil',e.hasil??10))}" oninput="hppRecalc()"></div><div class="hpp-field"><label>Target margin laba (%)</label><input id="hppMargin" type="number" min="0" max="90" step="1" value="${esc(fv('hppMargin',e.targetMargin??35))}" oninput="hppRecalc()"></div></div>
+    <div class="row"><div class="hpp-section-title">Komposisi bahan</div><span class="mut">${(window._hppLines||[]).length} baris bahan</span></div>
     <div class="hpp-lines">${lines}</div>
-    <div class="hpp-section-title">Biaya produksi tambahan (untuk satu batch)</div><div class="hpp-costs"><div class="hpp-field"><label>Tenaga kerja (Rp)</label><input id="hppTenaga" type="number" min="0" step="500" value="${e.tenagaKerja??0}" oninput="hppRecalc()"></div><div class="hpp-field"><label>Gas / listrik (Rp)</label><input id="hppGas" type="number" min="0" step="500" value="${e.gasListrik??0}" oninput="hppRecalc()"></div><div class="hpp-field"><label>Kemasan (Rp)</label><input id="hppKemasan" type="number" min="0" step="500" value="${e.kemasan??0}" oninput="hppRecalc()"></div><div class="hpp-field"><label>Overhead lain (Rp)</label><input id="hppOverhead" type="number" min="0" step="500" value="${e.overhead??0}" oninput="hppRecalc()"></div></div>
-    <div class="hpp-field"><label>Harga jual aktual per unit (opsional)</label><input id="hppHargaAktual" type="number" min="0" step="500" placeholder="Untuk menghitung laba dan margin aktual" value="${e.hargaAktual??''}" oninput="hppRecalc()"></div>
-    <div class="hpp-field"><label>Catatan (opsional)</label><textarea id="hppCatatan" rows="2" placeholder="Catatan ukuran, varian, atau batch produksi">${esc(e.catatan||'')}</textarea></div>
+    <div class="hpp-add-line-wrap"><button id="hppAddLineBtn" type="button" class="o hpp-add-line-btn" onclick="hppLineAdd()">＋ Tambah bahan</button></div>
+    <div class="hpp-section-title">Biaya produksi tambahan (untuk satu batch)</div><div class="hpp-costs"><div class="hpp-field"><label>Tenaga kerja (Rp)</label><input id="hppTenaga" type="number" min="0" step="500" value="${esc(fv('hppTenaga',e.tenagaKerja??0))}" oninput="hppRecalc()"></div><div class="hpp-field"><label>Gas / listrik (Rp)</label><input id="hppGas" type="number" min="0" step="500" value="${esc(fv('hppGas',e.gasListrik??0))}" oninput="hppRecalc()"></div><div class="hpp-field"><label>Kemasan (Rp)</label><input id="hppKemasan" type="number" min="0" step="500" value="${esc(fv('hppKemasan',e.kemasan??0))}" oninput="hppRecalc()"></div><div class="hpp-field"><label>Overhead lain (Rp)</label><input id="hppOverhead" type="number" min="0" step="500" value="${esc(fv('hppOverhead',e.overhead??0))}" oninput="hppRecalc()"></div></div>
+    <div class="hpp-field"><label>Harga jual aktual per unit (opsional)</label><input id="hppHargaAktual" type="number" min="0" step="500" placeholder="Untuk menghitung laba dan margin aktual" value="${esc(fv('hppHargaAktual',e.hargaAktual??''))}" oninput="hppRecalc()"></div>
+    <div class="hpp-field"><label>Catatan (opsional)</label><textarea id="hppCatatan" rows="2" placeholder="Catatan ukuran, varian, atau batch produksi">${esc(fv('hppCatatan',e.catatan||''))}</textarea></div>
     <div class="hpp-actions"><button onclick="hppSaveRecipe()">💾 Simpan perhitungan</button><button class="o" onclick="hppNewRecipe()">Perhitungan baru</button></div></section>
     <aside class="col"><div id="hppDynamicSummary"></div><div class="note">Harga rekomendasi dihitung dari HPP per unit dan target margin terhadap harga jual, lalu dibulatkan ke atas ke kelipatan Rp500. Pastikan semua biaya untuk satu batch dimasukkan.</div></aside></div>`;
 }
