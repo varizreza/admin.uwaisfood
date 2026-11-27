@@ -1,9 +1,9 @@
-/* UWAIS FOOD ADMIN PWA — v11.11.5 Hide Customer + Order Notes + Receipt + HPP Detail
+/* UWAIS FOOD ADMIN PWA — v11.11.5 Hide Customer + Order Notes + Receipt Optimization
  * Network-first navigation, versioned app shell, user-approved update activation.
  * API requests use POST and are never cached.
  */
 const CACHE_PREFIX = 'uwais-food-admin-shell-';
-const CACHE_NAME = CACHE_PREFIX + 'v11-11-5-20261127-hpp-cost-details-v1';
+const CACHE_NAME = CACHE_PREFIX + 'v11-11-5-20261127-admin-browser-page-scroll-v3';
 const SHELL_FILES = [
   './',
   './index.html',

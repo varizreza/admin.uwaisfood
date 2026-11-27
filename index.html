@@ -1057,15 +1057,14 @@ img,svg,canvas,video{max-width:100%}
   resize:vertical;
 }
 
-/* Desktop: seluruh panel pemesanan menempel saat halaman digulir.
-   Bagian judul, data pelanggan, catatan, pengiriman, keranjang, total,
-   dan tombol tetap berada dalam satu kartu yang sama. */
+/* Desktop: seluruh panel pemesanan mengikuti scroll halaman/browser.
+   Tidak ada scrollbar internal atau batas tinggi pada panel. */
 @media (min-width:1200px){
   #panel{align-self:start;min-width:0}
   #panel .panel.order-panel-shell{
-    position:sticky;top:78px;align-self:start;
-    max-height:calc(100vh - 94px);overflow-y:auto;
-    overscroll-behavior:contain;
+    position:static!important;top:auto!important;
+    height:auto!important;max-height:none!important;
+    overflow:visible!important;overscroll-behavior:auto!important;
   }
 }
 
@@ -1142,7 +1141,7 @@ window.__len = 302189;
 </script>
 <script id="main">
 /* ================= MODE: di dalam Apps Script atau versi hosting (PWA) ================= */
-var APP_VER = 'v11.11.5 · HPP Detail Biaya Bahan';
+var APP_VER = 'v11.11.5 · HPP Detail & Browser Scroll';
 var IN_GAS = typeof google !== 'undefined' && !!google.script && !!google.script.run;
 var LS = {
   get(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } },
